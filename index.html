@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スグ退職届 | 無料・登録不要の退職届・退職願作成ツール（縦書きPDF・個人情報を送信しない）</title>
+<meta name="description" content="登録不要・完全無料の退職届・退職願メーカー。会社名と日付を入れるだけで、縦書き・漢数字の正式な退職届がA4のPDFで保存できます。和暦/西暦対応、封筒の書き方・三つ折りガイド付き。入力内容は端末内にのみ保存され、サーバーには一切送信されません。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231e3a8a'/%3E%3Ctext x='50' y='68' font-size='48' text-anchor='middle' fill='white' font-family='sans-serif'%3E退%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="app-header no-print">
+  <div class="brand">
+    <span class="brand-mark">退</span>
+    <div>
+      <h1>スグ退職届</h1>
+      <p>登録不要・個人情報を送信しない退職届・退職願メーカー</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button id="btn-clear" class="btn btn-ghost" type="button">新規作成</button>
+    <button id="btn-print" class="btn btn-primary" type="button">印刷 / PDF保存</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ===== 入力フォーム ===== -->
+  <section class="form-pane no-print" aria-label="退職届入力フォーム">
+
+    <details class="card" open>
+      <summary>文書の設定</summary>
+      <div class="card-body">
+        <label class="field">
+          <span>文書の種類</span>
+          <select id="doc-type">
+            <option value="todoke">退職届（退職を確定として通告する）</option>
+            <option value="negai">退職願（退職を願い出る）</option>
+          </select>
+          <small class="field-hint">迷ったら、まず上司に相談のうえ「退職願」が丁寧です</small>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>年号の表示</span>
+            <select id="era">
+              <option value="wareki">和暦（令和八年…）</option>
+              <option value="seireki">西暦（二〇二六年…）</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>提出日</span>
+            <input type="date" id="submit-date">
+          </label>
+        </div>
+        <label class="field">
+          <span>退職日</span>
+          <input type="date" id="retire-date">
+          <small class="field-hint">就業規則の退職予告期間（1〜3ヶ月前が一般的）を確認して決めましょう</small>
+        </label>
+      </div>
+    </details>
+
+    <details class="card" open>
+      <summary>退職理由</summary>
+      <div class="card-body">
+        <label class="field">
+          <span>理由の種類</span>
+          <select id="reason-type">
+            <option value="jiko">一身上の都合（自己都合退職）</option>
+            <option value="custom">その他（会社都合など・自由入力）</option>
+          </select>
+        </label>
+        <label class="field" id="reason-custom-wrap" hidden>
+          <span>理由（「〜により」に続く形で入力）</span>
+          <input type="text" id="reason-custom" placeholder="事業所閉鎖に伴う退職勧奨">
+          <small class="field-hint">会社都合の場合は「一身上の都合」と書かないこと（失業給付の扱いに影響します）</small>
+        </label>
+      </div>
+    </details>
+
+    <details class="card" open>
+      <summary>あなたの情報 <small>— 自動保存されます</small></summary>
+      <div class="card-body">
+        <label class="field">
+          <span>所属（部署・課）</span>
+          <input type="text" id="dept" placeholder="営業部 営業一課">
+        </label>
+        <label class="field">
+          <span>氏名</span>
+          <input type="text" id="name" placeholder="山田 太郎" autocomplete="name">
+        </label>
+        <label class="check">
+          <input type="checkbox" id="seal-mark">
+          <span>押印位置の目印（㊞）を表示する<br><small>印刷した紙に押印するので、印刷時はオフのままがおすすめ</small></span>
+        </label>
+      </div>
+    </details>
+
+    <details class="card" open>
+      <summary>会社の情報</summary>
+      <div class="card-body">
+        <label class="field">
+          <span>会社名（正式名称）</span>
+          <input type="text" id="company" placeholder="株式会社スグ商事">
+        </label>
+        <div class="field-row">
+          <label class="field grow">
+            <span>代表者の役職</span>
+            <input type="text" id="rep-title" placeholder="代表取締役社長">
+          </label>
+          <label class="field">
+            <span>敬称</span>
+            <select id="honorific">
+              <option value="様">様</option>
+              <option value="殿">殿</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>代表者の氏名</span>
+          <input type="text" id="rep-name" placeholder="鈴木 一郎">
+          <small class="field-hint">宛名は直属の上司ではなく、社長など組織の最高責任者にします</small>
+        </label>
+      </div>
+    </details>
+
+    <p class="privacy-note">🔒 入力内容はお使いの端末（ブラウザ）内にのみ保存されます。サーバーには一切送信されません。</p>
+  </section>
+
+  <!-- ===== プレビュー（印刷対象・A4縦書き） ===== -->
+  <section class="preview-pane" aria-label="退職届プレビュー">
+    <div class="sheet">
+      <div class="doc">
+        <h2 class="doc-title" id="p-title">退職届</h2>
+        <p class="doc-watakushigi">私儀</p>
+        <p class="doc-body" id="p-body"></p>
+        <p class="doc-date" id="p-date"></p>
+        <p class="doc-signer" id="p-dept"></p>
+        <p class="doc-signer doc-name"><span id="p-name"></span><span class="seal" id="p-seal">㊞</span></p>
+        <p class="doc-addressee" id="p-company"></p>
+        <p class="doc-addressee doc-rep" id="p-rep"></p>
+      </div>
+    </div>
+
+    <div class="envelope-guide no-print">
+      <h3>封筒の書き方（白無地・郵便番号枠なし）</h3>
+      <div class="envelopes">
+        <figure class="env">
+          <div class="env-paper"><span class="env-title" id="env-title">退職届</span></div>
+          <figcaption>表面：中央やや上に文書名のみ</figcaption>
+        </figure>
+        <figure class="env">
+          <div class="env-paper"><span class="env-sender"><span id="env-dept">○○部</span><span id="env-name">○○ ○○</span></span></div>
+          <figcaption>裏面：左下に所属と氏名</figcaption>
+        </figure>
+      </div>
+      <p class="env-hint">A4用紙なら長形3号、B5用紙なら長形4号の封筒。用紙は下→上の順に三つ折りし、書き出しが右上にくる向きで入れます。手渡しならのり付けは不要です。</p>
+    </div>
+  </section>
+</main>
+
+<!-- ===== 書き方ガイド（SEOコンテンツ） ===== -->
+<article class="guide no-print">
+  <h2>退職届・退職願の書き方ガイド</h2>
+
+  <section>
+    <h3>「退職願」と「退職届」の違い</h3>
+    <p><strong>退職願</strong>は「退職させてください」とお願いする書類で、会社が承諾するまでは撤回できる余地があります。<strong>退職届</strong>は「この日に退職します」と確定事項として通告する書類で、提出後の撤回は原則できません。円満退職を目指すなら、まず直属の上司に口頭で相談し、そのうえで退職願を出すのが丁寧な進め方です。なお「辞表」は役員や公務員が使うもので、一般の会社員は使いません。</p>
+  </section>
+
+  <section>
+    <h3>いつ・誰に出す？</h3>
+    <p>法律上は退職の申し入れから2週間で雇用契約を終了できます（民法627条）。ただし多くの会社は就業規則で「退職の1〜3ヶ月前までに申し出ること」と定めており、引き継ぎを考えると就業規則に従うのが円満です。提出先は直属の上司に手渡しが基本。書類の宛名は上司ではなく、社長など組織の最高責任者にします。</p>
+  </section>
+
+  <section>
+    <h3>書き方の基本マナー</h3>
+    <ul>
+      <li>用紙はB5またはA4の白無地（コピー用紙で可）。縦書きが慣例です</li>
+      <li>手書きなら黒のボールペンか万年筆。パソコン作成でも問題ない会社が増えていますが、署名は自筆がおすすめ</li>
+      <li>冒頭の「私儀」は「わたくしごとではありますが」の意味で、行の一番下に書きます</li>
+      <li>日付は提出日を書きます（退職日ではありません）</li>
+      <li>氏名の下に押印（認印可・シャチハタは避ける）</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>会社都合退職のときの注意</h3>
+    <p>倒産・解雇・退職勧奨など会社側の事情で退職する場合は、理由を「一身上の都合」と書いてはいけません。自己都合退職として扱われ、失業給付の開始時期や給付日数で不利になるおそれがあります。「事業所閉鎖に伴う退職勧奨により」など、事実をそのまま書きましょう。このツールでは「退職理由」の欄で自由入力に切り替えられます。</p>
+  </section>
+
+  <section>
+    <h3>提出したら、次の準備</h3>
+    <p>退職届を出したら、離職票・源泉徴収票・年金手帳などの受け取りと、健康保険・住民税の切り替えを確認しましょう。転職活動をこれから始める場合は、履歴書もブラウザだけで作れる姉妹ツール「スグ履歴書」をどうぞ。</p>
+  </section>
+</article>
+
+<footer class="app-footer no-print">
+  <p>スグ退職届 — 無料・登録不要の退職届・退職願作成ツール。「印刷 / PDF保存」から、印刷ダイアログで「PDFに保存」を選ぶとA4・縦書きのPDFがダウンロードできます。会社名や氏名はサーバーに送信されず、お使いの端末内にのみ保存されます。</p>
+  <p class="disclaimer">本ツールは書類作成の補助を目的としたものです。提出前に就業規則や会社の指定様式をご確認ください。</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
